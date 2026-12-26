@@ -11,7 +11,7 @@ d=n.Dataset('/mnt/user-data/uploads/JurnalUpwelling/copernicus/cmems_mod_glo_phy
 lon=d['longitude'][:];lat=d['latitude'][:]
 t=n.num2date(d['time'][:],d['time'].units);mo=np.array([x.month for x in t]);yy=np.array([x.year for x in t])
 sst=np.ma.masked_invalid(d['thetao'][:,0][np.isin(mo,[9,10,11,12])&(yy<=2022)]).mean(0)
-c=pd.read_csv('/home/claude/out/analisis_pelagis_kecil.csv')
+c=pd.read_csv('/home/claude/out/setting_unik.csv')
 fig,ax=plt.subplots(figsize=(6.4,5.6),dpi=200)
 land=np.ma.getmaskarray(sst)
 ax.pcolormesh(lon,lat,np.where(land,1,np.nan),cmap=matplotlib.colors.ListedColormap(['#d9d4c7']),shading='nearest',zorder=1)

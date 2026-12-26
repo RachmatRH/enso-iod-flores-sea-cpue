@@ -6,7 +6,8 @@ Baseline: 1993–2022. Case seasons: September–December 2023 and 2025. Unit of
 
 ## Run order
 1. `python revision_analyses.py DATA_DIR OUT_DIR` — writes `klim_dmi_psl.csv` (fishing-box monthly means and indices) and `setting_unik.csv` (one row per set, with daily GLORYS12V1 values), and prints the results below.
-2. The other scripts read these two files.
+2. `recompute_base.py` — reads `klim_dmi_psl.csv`, writes `z_bulanan_base1993_2022.csv`.
+3. The other scripts read these files, the GLORYS12V1 and MODIS files, and the climate indices.
 
 ## Which script gives which result
 | Manuscript | Script |
@@ -18,10 +19,11 @@ Baseline: 1993–2022. Case seasons: September–December 2023 and 2025. Unit of
 | Divergence and upwelling-potential index (section 3.4, Figures S2–S3) | `fig_upw.py`; values at set locations also in `revision_analyses.py` |
 | R replication: Table 2, partial correlations, Table 4, CPUE comparison (base R) | `korelasi_bulanan_dan_cpue.R` |
 | R replication: seasonal anomalies and correlation with DMI (terra, dplyr, ggplot2) | `analisis_ENSO_IOD_LautFlores.R` |
-| Maps and time series | `fig_peta.py`, `fig_anom.py`, `fig_trend.py`, `fig_line.py`, `fig_ts.py`, `fig_klim.py`, `fig_3frame.py`, `fig_10y.py` |
+| Maps and time series | `fig_peta.py`, `fig_anom.py`, `fig_trend.py`, `fig_line.py`, `fig_ts.py`, `fig_3frame.py`, `fig_10y.py` |
 | Figure 7 (CPUE) | `fig_cpue2.py` |
 | Figure 6 (calendar-month z) | `fig_cpue.py` (its CPUE panel is an earlier version, replaced by `fig_cpue2.py`) |
 | Monthly GeoTIFF export | `export_raster.py` |
+| Not used in the manuscript (early version, trend fitted on 1993–2025) | `fig_klim.py` |
 
 ## Data (not included)
 - GLORYS12V1 monthly and daily: Copernicus Marine, GLOBAL_MULTIYEAR_PHY_001_030, https://doi.org/10.48670/moi-00021
@@ -38,6 +40,7 @@ Baseline: 1993–2022. Case seasons: September–December 2023 and 2025. Unit of
 
 ## Changes, December 2026
 - `fig_upw.py`: fixed the nearest-cell search (masked coordinates had left most 2025 sets without a value) and switched to the 68-set table.
+- `fig_peta.py`, `fig_ts.py`, `fig_cpue.py`: now read the 68-set table `setting_unik.csv`.
 - Added `revision_analyses.py`, `cpue_models_review.py` and `korelasi_bulanan_dan_cpue.R`.
 
 ## Funding

@@ -2,7 +2,7 @@ import sys,numpy as np,pandas as pd,matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 L=sys.argv[1]; T=lambda a,b:a if L=='id' else b
-d=pd.read_csv('analisis_pelagis_kecil.csv')
+d=pd.read_csv('setting_unik.csv')
 C={2023:'#c0392b',2025:'#2c6fbb'}
 fig,ax=plt.subplots(1,2,figsize=(10,3.8),dpi=200)
 a=ax[0]
@@ -16,7 +16,7 @@ for y,off in [(2023,-.18),(2025,.18)]:
 a.set_xticks([9,10,11,12]);a.set_xticklabels(T(['Sep','Okt','Nov','Des'],['Sep','Oct','Nov','Dec']))
 a.set_ylabel(T('CPUE (kg per setting)','CPUE (kg per set)'));a.set_title(T('(a) CPUE pelagis kecil per bulan','(a) Small-pelagic CPUE by month'),fontsize=10)
 from matplotlib.lines import Line2D
-a.legend(handles=[Line2D([],[],marker='s',ls='',color=C[2023],label='2023 (n=35)'),Line2D([],[],marker='s',ls='',color=C[2025],label='2025 (n=70)')],frameon=False,fontsize=8)
+a.legend(handles=[Line2D([],[],marker='s',ls='',color=C[2023],label='2023 (n=35)'),Line2D([],[],marker='s',ls='',color=C[2025],label='2025 (n=68)')],frameon=False,fontsize=8)
 a.text(.02,.62,T('Bar = rata-rata; titik = setting.\nTidak ada setting pada\nSeptember 2025.','Bar = mean; dots = sets.\nNo sets in\nSeptember 2025.'),transform=a.transAxes,fontsize=7.5,color='#444')
 b=ax[1]
 g=d.groupby('year').apply(lambda x:pd.Series({'p':(x.kg_small>0).mean()*100,'m':x.kg_small.mean()}))

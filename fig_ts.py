@@ -6,7 +6,7 @@ from matplotlib.patches import Rectangle
 L=sys.argv[1];B='/mnt/user-data/uploads/JurnalUpwelling/'
 bt={'id':['Sep','Okt','Nov','Des'],'en':['Sep','Oct','Nov','Dec']}[L]
 xl='Bujur Timur (°)' if L=='id' else 'Longitude (°E)';yl='Lintang (°)' if L=='id' else 'Latitude (°)'
-c=pd.read_csv('/home/claude/out/analisis_pelagis_kecil.csv');c['date']=pd.to_datetime(c.date);c['mo']=c.date.dt.month
+c=pd.read_csv('/home/claude/out/setting_unik.csv');c['date']=pd.to_datetime(c.date);c['mo']=c.date.dt.month
 def box(a): a.add_patch(Rectangle((120.0,-6.3),0.8,1.2,fill=False,ec='k',lw=.9,ls='--'));a.set_xlim(118.5,122.42);a.set_ylim(-8.5,-4.5);a.set_aspect(1)
 def pts(a,y,m):
     s=c[(c.year==y)&(c.mo==m)];a.scatter(s.lon,s.lat,s=7,c='k',marker='x',lw=.6,zorder=6)
