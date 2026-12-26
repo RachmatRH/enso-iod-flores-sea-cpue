@@ -6,7 +6,7 @@ from scipy.ndimage import uniform_filter
 sys.path.insert(0,'/home/claude/out')
 L=sys.argv[1];B='/mnt/user-data/uploads/JurnalUpwelling/';O='/home/claude/out/raster/'
 d=n.Dataset(B+'copernicus/cmems_mod_glo_phy_my_0.083deg_P1M-m_1795333680696.nc')
-lon=d['longitude'][:];lat=d['latitude'][:]
+lon,lat=(np.ma.filled(d[k][:].astype(float),np.nan) for k in ('longitude','latitude'))  # plain arrays: masked ones break the nearest-cell search
 tt=n.num2date(d['time'][:],d['time'].units);yr=np.array([x.year for x in tt]);mo=np.array([x.month for x in tt]);ym=[f'{x.year}-{x.month:02d}' for x in tt]
 g=lambda k:np.ma.filled((d[k][:][:,0] if d[k][:].ndim==4 else d[k][:]).astype(float),np.nan)
 u=g('uo');v=g('vo');T=g('thetao');spd=np.hypot(u,v)
@@ -29,7 +29,7 @@ for nm,arr in [('divergensi_1e-6s',div),('vortisitas_1e-6s',curl),('kecepatan_ar
 # ---------- figures
 bt={'id':['Sep','Okt','Nov','Des'],'en':['Sep','Oct','Nov','Dec']}[L]
 xl='Bujur Timur (°)' if L=='id' else 'Longitude (°E)';yl='Lintang (°)' if L=='id' else 'Latitude (°)'
-c=pd.read_csv('/home/claude/out/analisis_pelagis_kecil.csv');c['date']=pd.to_datetime(c.date);c['mo']=c.date.dt.month
+c=pd.read_csv('/home/claude/out/setting_unik.csv');c['date']=pd.to_datetime(c.date);c['mo']=c.date.dt.month
 def frame(a,y,m):
     a.set_facecolor('#d9d4c7');a.add_patch(Rectangle((120.0,-6.3),0.8,1.2,fill=False,ec='k',lw=.9,ls='--'))
     a.set_xlim(118.5,122.42);a.set_ylim(-8.5,-4.5);a.set_aspect(1)
