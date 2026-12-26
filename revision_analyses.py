@@ -11,7 +11,6 @@ Unit of effort: one georeferenced purse-seine set.
 import sys, glob, os, warnings
 import numpy as np, pandas as pd, netCDF4 as nc
 from scipy import stats
-from scipy.ndimage import uniform_filter
 import statsmodels.api as sm
 from statsmodels.genmod.cov_struct import Exchangeable
 warnings.filterwarnings('ignore')
@@ -112,23 +111,18 @@ for y in (2023, 2025):
     for c in ('kg_small', 'cak'):
         z = sets[sets.year == y].dropna(subset=['thetao']); print(y, c, f'n={len(z)}', {n: 'rho=%.2f p=%.3f' % tuple(stats.spearmanr(z[c], z[v])) for n, v in VARS.items()})
 
-# ---------- 4. divergence and upwelling-potential index at sets (monthly field, nearest ocean cell)
+# ---------- 4. surface-current divergence at sets (monthly field, nearest ocean cell)
 R = 6371000.; dy, dx = np.deg2rad(lat[1] - lat[0]), np.deg2rad(lon[1] - lon[0]); cl = np.cos(np.deg2rad(lat))[None, :, None]
 div = (np.gradient(M['uo'], axis=2) / (R * cl * dx) + np.gradient(M['vo'] * cl, axis=1) / (R * cl * dy)) * 1e6
-def nbr(z):
-    m = np.isfinite(z); s, c = uniform_filter(np.where(m, z, 0), 5, mode='nearest'), uniform_filter(m.astype(float), 5, mode='nearest')
-    return np.where(c > 0, s / np.maximum(c, 1e-9), np.nan)
-cold = np.array([nbr(z) - z for z in M['thetao']]); U = (div / np.nanstd(div) + cold / np.nanstd(cold)) / 2
 val = []
 for r in sets.itertuples():
     i = int(np.where((tm.year == r.year) & (tm.month == r.month))[0][0])
-    d2 = np.where(np.isfinite(div[i]) & np.isfinite(U[i]), (lat[:, None] - r.lat) ** 2 + (lon[None, :] - r.lon) ** 2, np.inf)
-    j = np.unravel_index(d2.argmin(), d2.shape); val.append((div[i][j], U[i][j]))
-sets[['div', 'U']] = val
-print('== Upwelling-potential index (exploratory)')
+    d2 = np.where(np.isfinite(div[i]), (lat[:, None] - r.lat) ** 2 + (lon[None, :] - r.lon) ** 2, np.inf)
+    val.append(div[i][np.unravel_index(d2.argmin(), d2.shape)])
+sets['div'] = val
+print('== Surface-current divergence at sets (descriptive)')
 for y in (2023, 2025):
-    z = sets[sets.year == y]; w = (tm.year == y) & (tm.month >= 9)
-    print(y, f'n={len(z)} divergence at sets {z["div"].mean():+.1f}e-6 s-1 | box-mean index {np.mean(bm(U[w])):.2f} | CPUE~index rho=%.2f p=%.2f' % tuple(stats.spearmanr(z.kg_small, z.U)))
+    z = sets[sets.year == y]; print(y, f'n={len(z)} mean {z["div"].mean():+.1f}e-6 s-1')
 
 # ---------- 5. November 2025 mixed layer depth
 w = daily[2025][0].month == 11; m = pd.Series(bm(daily[2025][1]['mlotst'][w]), daily[2025][0][w])

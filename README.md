@@ -16,7 +16,8 @@ Baseline: 1993–2022. Case seasons: September–December 2023 and 2025. Unit of
 | Table 2, partial and lag correlations, November 2025 mixed layer depth | `revision_analyses.py` |
 | Tables 5 and 7, October–December comparison, 70-record sensitivity test, Spearman tests | `revision_analyses.py` |
 | Hurdle model (GEE clustered by trip) and exploratory GAMs (section 3.5) | `cpue_models_review.py` |
-| Divergence and upwelling-potential index (section 3.4, Figures S2–S3) | `fig_upw.py`; values at set locations also in `revision_analyses.py` |
+| Surface-current divergence (Equation 6, section 3.4, Figure S2) | `fig_upw.py`; values at set locations in `revision_analyses.py` |
+| Method checks: GLORYS12V1 vs MODIS SST, divergence vs chlorophyll-a, trend and correlation assumptions, bootstrap of the SST sign reversal, Gamma vs lognormal (sections 2.2, 2.5, 2.7, 3.1, 3.4) | `method_checks.py` |
 | R replication: Table 2, partial correlations, Table 4, CPUE comparison (base R) | `korelasi_bulanan_dan_cpue.R` |
 | R replication: seasonal anomalies and correlation with DMI (terra, dplyr, ggplot2) | `analisis_ENSO_IOD_LautFlores.R` |
 | Maps and time series | `fig_peta.py`, `fig_anom.py`, `fig_trend.py`, `fig_line.py`, `fig_ts.py`, `fig_3frame.py`, `fig_10y.py` |
@@ -34,14 +35,18 @@ Baseline: 1993–2022. Case seasons: September–December 2023 and 2025. Unit of
 ## Notes
 - The figure scripts read inputs from fixed local paths (for example `/mnt/user-data/uploads/JurnalUpwelling/...` and `/home/claude/out/...`); edit these to your own locations. Download credentials are never stored in this repository.
 - Current speed in the fishing box is the magnitude of the box-mean velocity.
-- The upwelling-potential index is an exploratory proxy only, not evidence of upwelling.
+- `fig_upw.py` also draws a trial upwelling-potential index. It was not supported by MODIS chlorophyll-a (see `method_checks.py`) and is no longer used in the manuscript.
 - Vorticity is still exported as a raster by `fig_upw.py` but is not used in the manuscript.
 - Python 3 (see `requirements.txt`) and R 4.x.
 
 ## Changes, December 2026
 - `fig_upw.py`: fixed the nearest-cell search (masked coordinates had left most 2025 sets without a value) and switched to the 68-set table.
 - `fig_peta.py`, `fig_ts.py`, `fig_cpue.py`: now read the 68-set table `setting_unik.csv`.
-- Added `revision_analyses.py`, `cpue_models_review.py` and `korelasi_bulanan_dan_cpue.R`.
+- Added `revision_analyses.py`, `cpue_models_review.py`, `korelasi_bulanan_dan_cpue.R` and `method_checks.py`.
+- Removed the upwelling-potential index from `revision_analyses.py`.
 
 ## Funding
 Universitas Hasanuddin, Thematic Research Group (TRG) Batch 4 research grant scheme, Fiscal Year 2026 (Contract No. 03489/UN4.1.7/PT.01.03/2026).
+
+## Licence
+MIT (see `LICENSE`).
