@@ -18,6 +18,7 @@ Baseline: 1993–2022. Case seasons: September–December 2023 and 2025. Unit of
 | Hurdle model (GEE clustered by trip) and exploratory GAMs (section 3.5) | `cpue_models_review.py` |
 | Surface-current divergence (Equation 6, section 3.4, Figure S2) | `fig_upw.py`; values at set locations in `revision_analyses.py` |
 | Method checks: GLORYS12V1 vs MODIS SST, divergence vs chlorophyll-a, trend and correlation assumptions, bootstrap of the SST sign reversal, Gamma vs lognormal (sections 2.2, 2.5, 2.7, 3.1, 3.4) | `method_checks.py` |
+| Sensitivity of the CPUE comparisons to uncertain dates in the 2023 records (section 2.7) | `date_checks.py` |
 | R replication: Table 2, partial correlations, Table 4, CPUE comparison (base R) | `korelasi_bulanan_dan_cpue.R` |
 | R replication: seasonal anomalies and correlation with DMI (terra, dplyr, ggplot2) | `analisis_ENSO_IOD_LautFlores.R` |
 | Maps and time series | `fig_peta.py`, `fig_anom.py`, `fig_trend.py`, `fig_line.py`, `fig_ts.py`, `fig_3frame.py`, `fig_10y.py` |
@@ -42,7 +43,7 @@ Baseline: 1993–2022. Case seasons: September–December 2023 and 2025. Unit of
 ## Changes, December 2026
 - `fig_upw.py`: fixed the nearest-cell search (masked coordinates had left most 2025 sets without a value) and switched to the 68-set table.
 - `fig_peta.py`, `fig_ts.py`, `fig_cpue.py`: now read the 68-set table `setting_unik.csv`.
-- Added `revision_analyses.py`, `cpue_models_review.py`, `korelasi_bulanan_dan_cpue.R` and `method_checks.py`.
+- Added `revision_analyses.py`, `cpue_models_review.py`, `korelasi_bulanan_dan_cpue.R`, `method_checks.py` and `date_checks.py`.
 - Removed the upwelling-potential index from `revision_analyses.py`.
 
 ## Funding
